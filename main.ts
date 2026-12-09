@@ -11,6 +11,13 @@ const ENTRY =
 
 const OUT = "/output/entry.txt";
 
+// Guard: the gate requires 1–140 characters on exactly one line.
+if (ENTRY.length < 1 || ENTRY.length > 140 || ENTRY.includes("\n")) {
+  throw new Error(
+    `entry must be 1-140 characters on one line, got ${ENTRY.length}`,
+  );
+}
+
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, ENTRY, "utf8");
 console.log(`Wrote ${ENTRY.length} characters to ${OUT}`);
